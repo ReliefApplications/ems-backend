@@ -16,12 +16,12 @@ const MAX_RECIPIENTS: number = config.get('email.maxRecipients');
 
 /** Nodemailer transport options */
 const TRANSPORT_OPTIONS = {
-  host: config.get('email.host'),
-  port: config.get('email.port'),
+  host: config.get<string>('email.host'),
+  port: Number(config.get('email.port')),
   requireTLS: config.get<boolean>('email.requireTls'),
   auth: {
-    user: config.get('email.user'),
-    pass: config.get('email.pass'),
+    user: config.get<string>('email.user'),
+    pass: config.get<string>('email.pass'),
   },
 };
 
